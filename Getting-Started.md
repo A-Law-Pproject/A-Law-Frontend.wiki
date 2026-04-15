@@ -1,14 +1,14 @@
-# 시작하기
+# Getting Started
 
-## 요구 사항
+## Requirements
 
 - Node.js 18+
-- npm 또는 yarn
-- 카카오 개발자 계정 (로그인 기능 사용 시)
+- npm or yarn
+- Kakao Developer account (required for login functionality)
 
 ---
 
-## 설치
+## Installation
 
 ```bash
 git clone https://github.com/A-Law-Pproject/A-Law-Frontend.git
@@ -18,54 +18,54 @@ npm install
 
 ---
 
-## 환경변수 설정
+## Environment Variables
 
-프로젝트 루트에 `.env` 파일을 생성합니다.
+Create a `.env` file in the project root:
 
 ```env
-# API 서버 주소
+# API server base URL
 VITE_API_BASE_URL=https://api.a-law.site/api/v1
 
-# 카카오 JavaScript App Key (카카오 개발자 콘솔에서 발급)
+# Kakao JavaScript App Key (issued from Kakao Developers Console)
 VITE_KAKAO_APP_KEY=your_kakao_app_key
 ```
 
-> 카카오 앱 키는 [카카오 개발자 콘솔](https://developers.kakao.com)에서 발급받을 수 있습니다.
+> You can get a Kakao App Key from the [Kakao Developers Console](https://developers.kakao.com).
 
 ---
 
-## 개발 서버 실행
+## Running the Development Server
 
 ```bash
 npm run dev
 ```
 
-기본적으로 `http://localhost:5173` 에서 실행됩니다.
+The app runs at `http://localhost:5173` by default.
 
 ---
 
-## 빌드
+## Build
 
 ```bash
 npm run build
 ```
 
-빌드 결과물은 `dist/` 디렉토리에 생성됩니다.
+The build output is generated in the `dist/` directory.
 
 ---
 
-## 개발용 로그인
+## Dev Login (No Kakao Setup Required)
 
-카카오 OAuth 설정 없이 개발 서버에서 테스트하려면 마이페이지의 **[DEV] 강제 로그인** 버튼을 사용합니다.  
-이 버튼은 `NODE_ENV=development` 환경에서만 표시됩니다.
+To test the app without configuring Kakao OAuth, use the **[DEV] Force Login** button on the My Page screen.  
+This button is only visible in `NODE_ENV=development`.
 
 ---
 
-## 브랜치 전략
+## Branch Strategy
 
-| 브랜치 | 용도 |
-|--------|------|
-| `main` | 배포용 안정 브랜치 |
-| `feat/*` | 기능 개발 |
-| `fix/*` | 버그 수정 |
-| `chore/*` | 설정, 문서 등 기타 작업 |
+| Branch | Purpose |
+|--------|---------|
+| `main` | Stable production branch |
+| `feat/*` | Feature development |
+| `fix/*` | Bug fixes |
+| `chore/*` | Config, docs, and other maintenance |

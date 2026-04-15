@@ -1,16 +1,16 @@
-# API 연동
+# API Reference
 
-## 기본 정보
+## Base Configuration
 
-- **Base URL**: `https://api.a-law.site/api/v1` (환경변수: `VITE_API_BASE_URL`)
-- **인증**: `Authorization: Bearer {kakao_access_token}` (axios 인터셉터가 자동 추가)
-- **쿠키**: `withCredentials: true`
+- **Base URL**: `https://api.a-law.site/api/v1` (env: `VITE_API_BASE_URL`)
+- **Auth**: `Authorization: Bearer {kakao_access_token}` — added automatically by axios interceptor
+- **Cookies**: `withCredentials: true`
 
 ---
 
-## 계약서 API (`contractApi.ts`)
+## Contract API (`contractApi.ts`)
 
-### OCR 업로드
+### Upload Contract Image (OCR)
 
 ```
 POST /contracts/ocr
@@ -19,9 +19,9 @@ Content-Type: multipart/form-data
 
 **Request**
 
-| 필드 | 타입 | 설명 |
-|------|------|------|
-| file | Binary | 계약서 이미지 (PNG/JPEG) |
+| Field | Type | Description |
+|-------|------|-------------|
+| file | Binary | Contract image (PNG/JPEG) |
 
 **Response**
 
@@ -30,41 +30,41 @@ Content-Type: multipart/form-data
   success: true,
   data: {
     contract_id: number,
-    full_text: string,       // OCR 추출 텍스트 (마크다운)
-    job_id: string,          // SSE 구독용 키
-    words: OcrWord[]         // 단어별 좌표 (x, y, width, height: %)
+    full_text: string,       // Extracted OCR text (markdown)
+    job_id: string,          // Key for SSE subscription
+    words: OcrWord[]         // Per-word coordinates (x, y, width, height as %)
   }
 }
 ```
 
 ---
 
-### AI 분석 SSE 구독
+### Subscribe to AI Analysis (SSE)
 
 ```
 GET /contracts/analysis/{jobId}/stream
 Accept: text/event-stream
 ```
 
-**이벤트 목록**
+**Event Types**
 
-| 이벤트명 | 설명 |
-|---------|------|
-| `summary_result` | 요약 분석 완료 |
-| `analysis_result` | 위험도 분석 완료 |
-| `analysis_complete` | 전체 분석 완료 (자동 종료) |
+| Event | Description |
+|-------|-------------|
+| `summary_result` | Summary analysis complete |
+| `analysis_result` | Risk analysis complete |
+| `analysis_complete` | All analysis done — EventSource auto-closes |
 
-**`summary_result` 데이터**
+**`summary_result` Payload**
 
 ```typescript
 {
   title: string,
-  summaryText: string,    // 마크다운 형식
+  summaryText: string,    // Markdown format
   keyTerms: string[]
 }
 ```
 
-**`analysis_result` 데이터**
+**`analysis_result` Payload**
 
 ```typescript
 {
@@ -86,7 +86,7 @@ Accept: text/event-stream
 
 ---
 
-### 계약서 목록 조회
+### Get Contract List
 
 ```
 GET /contracts
@@ -112,16 +112,16 @@ GET /contracts
 
 ---
 
-### 북마크 추가 / 삭제
+### Add / Remove Bookmark
 
 ```
-PATCH  /contracts/{id}/bookmark   → 북마크 추가
-DELETE /contracts/{id}/bookmark   → 북마크 삭제
+PATCH  /contracts/{id}/bookmark   → Add bookmark
+DELETE /contracts/{id}/bookmark   → Remove bookmark
 ```
 
 ---
 
-### 문구 쉬운 말 설명
+### Plain Language Explanation
 
 ```
 POST /contracts/{id}/easy-explanation
@@ -138,19 +138,19 @@ POST /contracts/{id}/easy-explanation
 
 ---
 
-## 음성 녹음 API (`voiceApi.ts`)
+## Voice Recording API (`voiceApi.ts`)
 
-### 녹음 업로드 (계약서 연결)
+### Upload Recording (linked to contract)
 
 ```
 POST /contracts/{id}/voice-records
 Content-Type: multipart/form-data
 ```
 
-| 필드 | 타입 | 설명 |
-|------|------|------|
-| file | Binary | 녹음 파일 (audio/webm) |
-| duration | number | 녹음 시간 (초) |
+| Field | Type | Description |
+|-------|------|-------------|
+| file | Binary | Audio file (audio/webm) |
+| duration | number | Duration in seconds |
 
 **Response**
 
@@ -168,21 +168,21 @@ Content-Type: multipart/form-data
 
 ---
 
-### 녹음 업로드 (단독)
+### Upload Recording (standalone)
 
 ```
 POST /voice-records
 Content-Type: multipart/form-data
 ```
 
-| 필드 | 타입 | 설명 |
-|------|------|------|
-| file | Binary | 녹음 파일 (audio/webm) |
-| duration | number | 녹음 시간 (초) |
+| Field | Type | Description |
+|-------|------|-------------|
+| file | Binary | Audio file (audio/webm) |
+| duration | number | Duration in seconds |
 
 ---
 
-### 녹음 목록 조회
+### Get Recording List
 
 ```
 GET /voice-records
@@ -207,7 +207,7 @@ GET /voice-records
 
 ---
 
-### 녹음 삭제
+### Delete Recording
 
 ```
 DELETE /voice-records/{id}
@@ -221,9 +221,9 @@ DELETE /voice-records/{id}
 
 ---
 
-## 챗봇 API (`chatApi.ts`)
+## Chatbot API (`chatApi.ts`)
 
-### 챗봇 메시지 전송 (SSE 스트리밍)
+### Send Chatbot Message (SSE Streaming)
 
 ```
 POST /chat/{contractId}
@@ -241,25 +241,25 @@ Accept: text/event-stream
 }
 ```
 
-**Response 형식**
+**Response Format**
 
 ```
-data: <텍스트 청크>
-data: <텍스트 청크>
+data: <text chunk>
+data: <text chunk>
 data: [DONE]
 ```
 
 ---
 
-## 인증 API (`kakaoAuth.ts`)
+## Auth API (`kakaoAuth.ts`)
 
-### 로그아웃
+### Logout
 
 ```
 DELETE /auth
 ```
 
-### 개발용 강제 로그인
+### Dev Force Login
 
 ```
 POST /auth/dev

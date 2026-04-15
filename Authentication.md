@@ -1,46 +1,46 @@
-# 인증
+# Authentication
 
-## 카카오 OAuth2 로그인 흐름
+## Kakao OAuth2 Login Flow
 
 ```
-1. 사용자: "카카오톡 로그인" 클릭
-2. loginWithKakao() → window.Kakao.Auth.authorize() 호출
-3. 카카오 인증 서버로 리다이렉트
-4. 인증 완료 → /oauth/callback?code=... 로 복귀
-5. KakaoCallback: 코드를 서버(POST /auth/kakao/callback)로 전달
-6. 서버 응답: accessToken, userInfo
-7. saveKakaoSession() → 쿠키에 저장
-8. 홈(/)으로 리다이렉트
+1. User taps "Login with Kakao"
+2. loginWithKakao() → window.Kakao.Auth.authorize()
+3. Redirect to Kakao auth server
+4. Auth complete → return to /oauth/callback?code=...
+5. KakaoCallback: send code to server (POST /auth/kakao/callback)
+6. Server responds with accessToken and userInfo
+7. saveKakaoSession() → store in cookies
+8. Redirect to home (/)
 ```
 
 ---
 
-## 쿠키 구조
+## Cookie Structure
 
-| 쿠키 이름 | 내용 | 유효기간 |
-|----------|------|---------|
-| `kakao_access_token` | Bearer 토큰 | 7일 |
-| `kakao_user` | `{ id, nickname, profileImage?, email? }` JSON | 7일 |
-| `is_logged_in` | `"true"` | 7일 |
+| Cookie Name | Content | Expiry |
+|-------------|---------|--------|
+| `kakao_access_token` | Bearer token | 7 days |
+| `kakao_user` | `{ id, nickname, profileImage?, email? }` JSON | 7 days |
+| `is_logged_in` | `"true"` | 7 days |
 
-**쿠키 옵션**: `secure: true`, `sameSite: 'strict'`, `path: '/'`
+**Cookie options**: `secure: true`, `sameSite: 'strict'`, `path: '/'`
 
 ---
 
-## 로그인 상태 확인
+## Checking Login State
 
 ```typescript
 import { isKakaoLoggedIn, getKakaoUser } from '../services/kakaoAuth';
 
-const loggedIn = isKakaoLoggedIn();   // is_logged_in 쿠키 확인
-const user = getKakaoUser();          // kakao_user 쿠키 파싱
+const loggedIn = isKakaoLoggedIn();   // checks is_logged_in cookie
+const user = getKakaoUser();          // parses kakao_user cookie
 ```
 
 ---
 
-## API 요청 인증
+## Automatic Request Authentication
 
-모든 API 요청에 axios 인터셉터가 자동으로 토큰을 첨부합니다.
+The axios interceptor automatically attaches the token to every API request:
 
 ```typescript
 apiClient.interceptors.request.use((config) => {
@@ -54,28 +54,28 @@ apiClient.interceptors.request.use((config) => {
 
 ---
 
-## 로그아웃
+## Logout
 
 ```typescript
 import { logoutKakao } from '../services/kakaoAuth';
 
 await logoutKakao();
-// 1. DELETE /api/v1/auth (서버 세션 삭제)
-// 2. 클라이언트 쿠키 전체 제거
-// 3. Kakao SDK 로그아웃
+// 1. DELETE /api/v1/auth  (invalidate server session)
+// 2. Clear all client-side cookies
+// 3. Kakao SDK logout
 ```
 
 ---
 
-## 개발 환경 로그인
+## Dev Login (Development Only)
 
-카카오 설정 없이 테스트할 때 사용합니다.
+Use this to test without setting up Kakao OAuth:
 
 ```typescript
 import { devLogin } from '../services/kakaoAuth';
 
 await devLogin();
-// POST /api/v1/auth/dev → 테스트용 토큰 발급
+// POST /api/v1/auth/dev → issues a test token
 ```
 
-마이페이지에서 **[DEV] 강제 로그인** 버튼으로 호출할 수 있습니다.
+Accessible via the **[DEV] Force Login** button on the My Page screen.

@@ -1,81 +1,81 @@
-# 프로젝트 구조
+# Project Structure
 
-## 디렉토리 구조
+## Directory Layout
 
 ```
 src/
-├── api/                        # API 호출 함수
-│   ├── contractApi.ts          # 계약서 관련 API
-│   ├── voiceApi.ts             # 음성 녹음 API
-│   └── chatApi.ts              # 챗봇 API
+├── api/                        # API call functions
+│   ├── contractApi.ts          # Contract-related APIs
+│   ├── voiceApi.ts             # Voice recording APIs
+│   └── chatApi.ts              # Chatbot API
 │
 ├── assets/
-│   └── icons/                  # 아이콘 이미지
+│   └── icons/                  # Icon images
 │
-├── components/                 # 공통 컴포넌트
-│   ├── BottomNav.tsx           # 하단 네비게이션 바
-│   └── ContractOverlay.tsx     # 문구 설명 바텀시트
+├── components/                 # Shared components
+│   ├── BottomNav.tsx           # Bottom navigation bar
+│   └── ContractOverlay.tsx     # Clause explanation bottom sheet
 │
 ├── contexts/
-│   └── RecordingContext.tsx    # 음성 녹음 전역 상태
+│   └── RecordingContext.tsx    # Global voice recording state
 │
 ├── pages/
-│   ├── MainScreen.tsx          # 홈 화면
-│   ├── MyContracts.tsx         # 계약서 목록
-│   ├── KakaoCallback.tsx       # 카카오 OAuth 콜백
-│   ├── TermsAgreePage.tsx      # 약관 동의
+│   ├── MainScreen.tsx          # Home screen
+│   ├── MyContracts.tsx         # Contract list
+│   ├── KakaoCallback.tsx       # Kakao OAuth callback handler
+│   ├── TermsAgreePage.tsx      # Terms agreement screen
 │   │
 │   ├── scan/
-│   │   ├── ScanPage.tsx        # 스캔 방식 선택
-│   │   ├── CameraPage.tsx      # 카메라 촬영
-│   │   ├── ScanLoading.tsx     # OCR 처리 로딩
-│   │   └── ScanFailed.tsx      # OCR 실패 화면
+│   │   ├── ScanPage.tsx        # Scan method selection
+│   │   ├── CameraPage.tsx      # Camera capture
+│   │   ├── ScanLoading.tsx     # OCR processing screen
+│   │   └── ScanFailed.tsx      # OCR failure screen
 │   │
 │   ├── contract/
-│   │   ├── ContractCarousel.tsx          # 분석 결과 (3탭 캐러셀)
-│   │   ├── ContractOriginalPage.tsx      # 원문 탭
-│   │   ├── ClauseSummaryPage.tsx         # 요약 탭
-│   │   ├── RiskAnalysisPage.tsx          # 위험 분석 탭
-│   │   ├── DocumentSavePage.tsx          # 저장 설정
-│   │   ├── DocumentSavedCompletePage.tsx # 저장 완료
-│   │   ├── ChatbotPanel.tsx              # 챗봇 패널
-│   │   └── ChatbotFloatingButton.tsx     # 챗봇 플로팅 버튼
+│   │   ├── ContractCarousel.tsx          # Analysis result (3-tab carousel)
+│   │   ├── ContractOriginalPage.tsx      # Original text tab
+│   │   ├── ClauseSummaryPage.tsx         # Summary tab
+│   │   ├── RiskAnalysisPage.tsx          # Risk analysis tab
+│   │   ├── DocumentSavePage.tsx          # Save settings
+│   │   ├── DocumentSavedCompletePage.tsx # Save complete
+│   │   ├── ChatbotPanel.tsx              # Chatbot panel
+│   │   └── ChatbotFloatingButton.tsx     # Chatbot floating button
 │   │
 │   └── mypage/
-│       ├── MyPage.tsx          # 마이페이지
-│       ├── RecordingsPage.tsx  # 녹음 목록
-│       ├── TermsPage.tsx       # 이용약관
-│       ├── PrivacyPage.tsx     # 개인정보처리방침
-│       └── SupportPage.tsx     # 고객지원
+│       ├── MyPage.tsx          # My page
+│       ├── RecordingsPage.tsx  # Recording list
+│       ├── TermsPage.tsx       # Terms of service
+│       ├── PrivacyPage.tsx     # Privacy policy
+│       └── SupportPage.tsx     # Customer support
 │
 ├── services/
-│   └── kakaoAuth.ts            # 카카오 인증 서비스
+│   └── kakaoAuth.ts            # Kakao authentication service
 │
 └── types/
-    └── contract.ts             # 계약서 관련 타입 정의
+    └── contract.ts             # Contract-related type definitions
 ```
 
 ---
 
-## 라우팅 구조
+## Routing
 
-| 경로 | 컴포넌트 | 설명 |
-|------|---------|------|
-| `/` | MainScreen | 홈 화면 |
-| `/scan` | ScanPage | 스캔 방식 선택 |
-| `/camera` | CameraPage | 카메라 촬영 |
-| `/loading` | ScanLoading | OCR 처리 중 |
-| `/scan/failed` | ScanFailed | OCR 실패 |
-| `/contract/view` | ContractCarousel | 분석 결과 (3탭) |
-| `/contract/save` | DocumentSavePage | 저장 설정 |
-| `/contract/saved` | DocumentSavedCompletePage | 저장 완료 |
-| `/mycontracts` | MyContracts | 계약서 목록 |
-| `/mypage` | MyPage | 마이페이지 |
-| `/recordings` | RecordingsPage | 녹음 목록 |
-| `/oauth/callback` | KakaoCallback | 카카오 로그인 콜백 |
-| `/terms-agree` | TermsAgreePage | 약관 동의 |
-| `/terms` | TermsPage | 이용약관 |
-| `/privacy` | PrivacyPage | 개인정보처리방침 |
-| `/support` | SupportPage | 고객지원 |
+| Path | Component | Description |
+|------|-----------|-------------|
+| `/` | MainScreen | Home screen |
+| `/scan` | ScanPage | Scan method selection |
+| `/camera` | CameraPage | Camera capture |
+| `/loading` | ScanLoading | OCR processing |
+| `/scan/failed` | ScanFailed | OCR failure |
+| `/contract/view` | ContractCarousel | Analysis result (3 tabs) |
+| `/contract/save` | DocumentSavePage | Save settings |
+| `/contract/saved` | DocumentSavedCompletePage | Save complete |
+| `/mycontracts` | MyContracts | Contract list |
+| `/mypage` | MyPage | My page |
+| `/recordings` | RecordingsPage | Recording list |
+| `/oauth/callback` | KakaoCallback | Kakao login callback |
+| `/terms-agree` | TermsAgreePage | Terms agreement |
+| `/terms` | TermsPage | Terms of service |
+| `/privacy` | PrivacyPage | Privacy policy |
+| `/support` | SupportPage | Customer support |
 
-> 하단 네비게이션(BottomNav)은 `/`, `/mycontracts`, `/mypage` 경로에서만 표시됩니다.
+> The bottom navigation bar (BottomNav) is only rendered on `/`, `/mycontracts`, and `/mypage`.

@@ -1,45 +1,45 @@
-# A-Law 프론트엔드 Wiki
+# A-Law Frontend Wiki
 
-> AI 기반 임대차 계약서 분석 서비스 — 프론트엔드 개발 문서
-
----
-
-## 목차
-
-| 페이지 | 설명 |
-|--------|------|
-| [🚀 시작하기](Getting-Started) | 개발 환경 설정 및 실행 방법 |
-| [🏗️ 프로젝트 구조](Project-Structure) | 디렉토리 구조 및 파일 설명 |
-| [🔄 화면 흐름](User-Flow) | 사용자 시나리오별 화면 전환 흐름 |
-| [🧩 주요 컴포넌트](Components) | 핵심 컴포넌트 설명 |
-| [🌐 API 연동](API-Reference) | API 엔드포인트 및 요청/응답 명세 |
-| [🔐 인증](Authentication) | 카카오 OAuth2 로그인 흐름 |
-| [🎙️ 음성 녹음](Voice-Recording) | 음성 녹음 기능 및 상태 관리 |
+> AI-powered lease contract analysis service — Frontend development documentation
 
 ---
 
-## 프로젝트 개요
+## Table of Contents
 
-**A-Law**는 임대차 계약서를 카메라로 촬영하거나 앨범에서 불러와 AI가 자동으로 분석해주는 모바일 웹 애플리케이션입니다.
+| Page | Description |
+|------|-------------|
+| [🚀 Getting Started](Getting-Started) | Environment setup and how to run the project |
+| [🏗️ Project Structure](Project-Structure) | Directory layout and file descriptions |
+| [🔄 User Flow](User-Flow) | Screen transition flows by user scenario |
+| [🧩 Components](Components) | Key component descriptions and props |
+| [🌐 API Reference](API-Reference) | API endpoints, request/response specs |
+| [🔐 Authentication](Authentication) | Kakao OAuth2 login flow |
+| [🎙️ Voice Recording](Voice-Recording) | Voice recording feature and state management |
 
-### 핵심 기능
+---
 
-- **계약서 스캔 & OCR** — 카메라 촬영 또는 앨범 이미지 업로드
-- **AI 분석** — SSE 기반 실시간 스트리밍으로 요약 및 위험 조항 분석
-- **쉬운 말 설명** — 특정 문구 드래그 선택 시 AI가 풀어서 설명
-- **챗봇 상담** — 계약서 내용에 대해 실시간 AI 질의응답
-- **음성 녹음** — 계약 관련 대화 녹음 및 계약서와 연결 저장
-- **계약서 관리** — 목록 조회, 필터/정렬, 북마크
+## Project Overview
 
-### 기술 스택
+**A-Law** is a mobile web application that allows users to photograph or upload a lease contract image and have it automatically analyzed by AI — helping everyday users understand complex contract terms.
 
-| 구분 | 기술 |
-|------|------|
-| 프레임워크 | React 19 + TypeScript |
-| 빌드 | Vite |
-| 라우팅 | React Router DOM 7 |
-| 상태관리 | Context API |
-| HTTP | Axios |
-| 애니메이션 | Framer Motion |
-| 인증 | 카카오 OAuth2 |
-| 아이콘 | React Icons |
+### Core Features
+
+- **Contract Scan & OCR** — Camera capture or album image upload
+- **AI Analysis** — Real-time streaming summary and risk clause analysis via SSE
+- **Plain Language Explanation** — Drag to select a clause and get an AI-simplified explanation
+- **Chatbot Consultation** — Real-time AI Q&A about contract contents
+- **Voice Recording** — Record contract-related conversations and link them to contracts
+- **Contract Management** — List view with filtering, sorting, and bookmarks
+
+### Tech Stack
+
+| Category | Technology |
+|----------|------------|
+| Framework | React 19 + TypeScript |
+| Build Tool | Vite |
+| Routing | React Router DOM 7 |
+| State Management | Context API |
+| HTTP Client | Axios |
+| Animation | Framer Motion |
+| Authentication | Kakao OAuth2 |
+| Icons | React Icons |

@@ -1,85 +1,85 @@
-# 음성 녹음
+# Voice Recording
 
-## 개요
+## Overview
 
-음성 녹음 기능은 `RecordingContext`로 전역 상태를 관리합니다.  
-`RecordingProvider`가 `App.tsx` 최상위를 감싸고 있어 어느 페이지에서도 녹음 상태에 접근할 수 있습니다.
+Voice recording state is managed globally via `RecordingContext`.  
+`RecordingProvider` wraps the entire app in `App.tsx`, making recording state accessible from any page.
 
 ---
 
-## 녹음 흐름
+## Recording Flow
 
 ```
-toggleRecording() 호출 (홈 화면 마이크 버튼)
+toggleRecording() called (microphone button on home screen)
   │
-  ├─ [녹음 시작]
+  ├─ [Start Recording]
   │    └─ getUserMedia({ audio: true })
-  │    └─ MediaRecorder 생성 (audio/webm)
-  │    └─ 1초마다 recordingSeconds 증가
+  │    └─ Create MediaRecorder (audio/webm)
+  │    └─ Increment recordingSeconds every second
   │
-  └─ [녹음 종료]
+  └─ [Stop Recording]
        └─ MediaRecorder.stop()
-       └─ Blob 생성: new Blob(chunks, { type: 'audio/webm' })
+       └─ Create Blob: new Blob(chunks, { type: 'audio/webm' })
        └─ showSaveModal: true
 
-[저장 확인 모달]
-  ├─ "취소" → audioBlobRef 초기화
-  └─ "저장" → showContractModal: true
+[Save Confirmation Modal]
+  ├─ "Cancel" → clear audioBlobRef
+  └─ "Save" → showContractModal: true
 
-[계약서 연결 모달]
-  ├─ 계약서 선택
+[Contract Link Modal]
+  ├─ Select a contract
   │    └─ uploadVoiceRecordWithContract(contractId, blob, duration)
   │    └─ POST /contracts/{id}/voice-records
-  └─ "연결 없이 저장"
+  └─ "Save without linking"
        └─ uploadVoiceRecord(blob, duration)
        └─ POST /voice-records
 ```
 
 ---
 
-## 마이크 권한
+## Microphone Permission
 
-앱 진입 시 자동으로 마이크 권한을 요청합니다.
+Microphone permission is requested automatically when the app first loads.
 
 ```typescript
-// 권한 상태: 'unknown' | 'granted' | 'denied'
 const { micPermission } = useRecording();
+// 'unknown' | 'granted' | 'denied'
 ```
 
-권한이 `denied`인 경우 녹음 시도 시 브라우저 설정 안내 알림이 표시됩니다.
+If permission is `denied`, an alert prompting the user to update browser settings is shown when recording is attempted.
 
 ---
 
-## useRecording 훅
+## useRecording Hook
 
 ```typescript
 import { useRecording } from '../contexts/RecordingContext';
 
 const {
-  isRecording,          // 현재 녹음 중 여부
-  recordingSeconds,     // 녹음 경과 시간 (초)
-  finalSeconds,         // 최종 녹음 시간 (종료 후)
-  toggleRecording,      // 녹음 시작/종료 토글
-  formatSeconds,        // 초 → "MM:SS" 변환
+  isRecording,          // whether recording is in progress
+  recordingSeconds,     // elapsed recording time (seconds)
+  finalSeconds,         // total duration after stop
+  toggleRecording,      // start / stop toggle
+  formatSeconds,        // converts seconds → "MM:SS"
 } = useRecording();
 ```
 
 ---
 
-## 녹음 목록 페이지 (`/recordings`)
+## Recordings Page (`/recordings`)
 
-- `GET /voice-records` 로 목록 조회
-- 각 항목 클릭 시 바텀시트에서 상세 정보 표시
-- 삭제: `DELETE /voice-records/{id}`
-- `duration`(초)은 자동으로 `MM:SS` 형식으로 변환하여 표시
+- Fetches list via `GET /voice-records`
+- Tap an item to open a bottom sheet with details
+- Delete via `DELETE /voice-records/{id}`
+- `duration` (seconds) is automatically formatted to `MM:SS` for display
 
 ---
 
-## 녹음 파일 형식
+## Recording File Format
 
-| 항목 | 내용 |
-|------|------|
-| 포맷 | audio/webm |
-| 파일명 | recording.webm |
-| 전송 방식 | multipart/form-data |
-| duration 단위 | 초 (number) |
+| Property | Value |
+|----------|-------|
+| Format | audio/webm |
+| Filename | recording.webm |
+| Transfer | multipart/form-data |
+| Duration unit | seconds (number) |
