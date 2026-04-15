@@ -8,6 +8,7 @@
 
 | Page | Description |
 |------|-------------|
+| [🖼️ Demo](Demo) | Screenshots and live demo |
 | [🚀 Getting Started](Getting-Started) | Environment setup and how to run the project |
 | [🏗️ Project Structure](Project-Structure) | Directory layout and file descriptions |
 | [🔄 User Flow](User-Flow) | Screen transition flows by user scenario |
